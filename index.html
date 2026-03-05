@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan: Gusmang & Samhita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfbf9;
+            color: #333;
+            background: linear-gradient(rgba(244, 241, 234, 0.85), rgba(244, 241, 234, 0.85)), 
+                        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover;        
+            background-position: center;   
+            background-attachment: fixed;  
+        }
+
+        .lock-scroll { overflow: hidden; height: 100vh; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Sampul Utama */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.8)), 
+                              url("assets/image0.jpeg");
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 9999; 
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease-in-out; 
+        }
+
+        .hero-section.hilang {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+
+        .section-padding { padding: 60px 0; }
+
+        /* Fullscreen Photo */
+        .couple-fullscreen {
+            padding: 0 !important; 
+            margin: 0; width: 100%; height: 100vh; 
+            position: relative; overflow: hidden;
+        }
+        .photo-wrapper { width: 100%; height: 100%; position: relative; }
+        .photo-wrapper img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+        .photo-wrapper::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+        .text-overlay {
+            position: absolute; bottom: 50px; left: 50%;
+            transform: translateX(-50%); width: 90%; 
+            z-index: 2; text-align: center; color: #ffffff; 
+        }
+        .bali-greeting { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .quotes { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; line-height: 1.5; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+
+        /* Profil Mempelai */
+        .mempelai-section {
+            position: relative; padding: 80px 0;
+            background-color: #fdfbf7; 
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* Foto Kapsul Mobile Responsive */
+        .kapsul-frame-container {
+            width: 100%; max-width: 280px; 
+            height: 420px;     
+            margin: 0 auto 20px auto;
+            border-radius: 150px; 
+            border: 6px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+        .kapsul-frame-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Bali Divider */
+        .bali-divider { display: flex; align-items: center; justify-content: center; margin: 40px auto 10px auto; width: 80%; max-width: 300px; }
+        .divider-line { flex-grow: 1; height: 1px; }
+        .divider-line.left { background: linear-gradient(to left, #c5a059, transparent); }
+        .divider-line.right { background: linear-gradient(to right, #c5a059, transparent); }
+        .divider-icon { margin: 0 15px; animation: breathe 4s ease-in-out infinite; }
+        
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0px 0px 6px rgba(197, 160, 89, 0.6)); }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Penyesuaian Teks HP (Media Query) */
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 3rem !important; }
+            .quotes { font-size: 1rem; }
+            .section-padding { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body class="lock-scroll" id="body-page">
+
+    <section class="hero-section px-3" id="hero">
+        <p class="text-uppercase tracking-wide mb-2" style="letter-spacing: 3px; font-size: 0.8rem;">The Wedding Of</p>
+        <h1 class="font-serif fw-bold text-dark mb-4" style="font-size: 4rem;">
+            Gusmang <br> & <br> Samhita
+        </h1>
+        <p class="lead mb-4" style="font-size: 1rem;">Friday, 04 December 2026</p>
+        <div class="mb-4 p-3 rounded-4" style="background-color: rgba(255, 255, 255, 0.6); backdrop-filter: blur(5px); min-width: 250px;">
+            <p class="mb-1 text-dark" style="font-size: 0.85rem;">To our Dear Guest:</p>
+            <h3 id="nama-tamu" class="font-serif fw-bold mb-0" style="color: #7b2e36; font-size: 1.5rem;">Tamu Undangan</h3>
+        </div>
+        <button onclick="bukaUndangan()" class="btn btn-dark rounded-pill px-4 py-2 shadow-lg">Open Invitation</button>
+    </section>
+
+    <section class="section couple-fullscreen">
+        <div class="photo-wrapper">
+            <img src="assets/image0.jpeg" alt="Prewedding">
+            <div class="text-overlay">
+                <h2 class="bali-greeting">Om Swastiastu</h2>
+                <p class="quotes">
+                    "In the garden of life, love is the most beautiful flower that blooms. 
+                    As we begin our journey as one, we seek your presence to witness our sacred vows."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mempelai-section">
+        <div class="container overflow-hidden">
+            <div class="row text-center mt-3 g-4">
+                
+                <div class="col-12 col-md-5" data-aos="fade-up">
+                    <h2 class="display-5 font-serif mb-2" style="color: #7b2e36;">Gusmang</h2>
+                    <p class="fw-bold mb-1" style="font-size: 1.1rem; color: #333;">Ida Bagus Komang Ari Putra Kurniawan</p>
+                    <p class="text-muted small">The third son of<br>Mrs. Ni Luh Mastri</p>
+                </div>
+
+                <div class="col-12 col-md-2 d-flex align-items-center justify-content-center py-3 py-md-0" data-aos="zoom-in">
+                    <h1 class="font-serif text-muted m-0" style="font-size: 3.5rem;">&</h1>
+                </div>
+
+                <div class="col-12 col-md-5" data-aos="fade-up">
+                    <h2 class="display-5 font-serif mb-2" style="color: #7b2e36;">Samhita</h2>
+                    <p class="fw-bold mb-1" style="font-size: 1.1rem; color: #333;">Ni Putu Ayu Samhita Dewi</p>
+                    <p class="text-muted small">The first daughter of<br> Mr. I Gede Wibawa & Mrs. Ni Kadek Aryawati</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding text-center px-3">
+        <div class="container" data-aos="fade-up" style="max-width: 650px;">
+            <div class="p-4 rounded-4 shadow-sm bg-white" style="border-top: 4px solid #b79c65;">
+                <h1 class="text-muted mb-2" style="font-size: 3rem; font-family: serif; opacity: 0.2; line-height: 0.5;">❝</h1>
+                <p class="font-serif text-dark mb-4" style="line-height: 1.8; font-size: 1rem;">
+                    Grbhnāmi te saubhagatvāya hastam, Mayā patyā jaradastir yathāsah, Bhago aryamā savitā puramdhir, Mahyam tvādurgārhapatyāya devāh.
+                </p>
+                <p class="font-serif text-dark mb-4" style="line-height: 1.8; font-size: 1rem;">
+                    "I hold your hand for good fortune, that you may live long with me, your husband; Bhaga, Aryaman, Savitā, and Puraṃdhi, the gods have given you to me for managing the household."
+                </p>
+                <hr class="w-25 mx-auto mb-3" style="border-color: #b79c65; opacity: 0.5;">
+                <p class="fw-bold mb-0 font-serif text-uppercase" style="font-size: 0.8rem; letter-spacing: 2px; color: #b79c65;">
+                    Rgveda : X.85.36
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="bali-divider">
+        <div class="divider-line left"></div>
+        <div class="divider-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C12 2 15 7 15 12C15 17 12 22 12 22C12 22 9 17 9 12C9 7 12 2 12 2Z" fill="#c5a059"/>
+                <path d="M2 12C2 12 7 9 12 9C17 9 22 12 22 12C22 12 17 15 12 15C7 15 2 12 2 12Z" fill="#c5a059"/>
+            </svg>
+        </div>
+        <div class="divider-line right"></div>
+    </div>
+<section class="pt-5 pb-3 px-3 text-center">
+        <div class="container" data-aos="fade-up" style="max-width: 450px;">
+            <h3 class="font-serif mb-4" style="color: #7b2e36;">Road to Our Wedding Day</h3>
+            <div class="row g-2 justify-content-center" id="countdown-wrapper">
+                <div class="col-3">
+                    <div class="countdown-box p-2 bg-white rounded-3 shadow-sm" style="border-bottom: 3px solid #d4af37;">
+                        <h3 class="font-serif fw-bold mb-0" id="hari">00</h3>
+                        <small class="text-muted">Days</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="countdown-box p-2 bg-white rounded-3 shadow-sm" style="border-bottom: 3px solid #d4af37;">
+                        <h3 class="font-serif fw-bold mb-0" id="jam">00</h3>
+                        <small class="text-muted">hrs</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="countdown-box p-2 bg-white rounded-3 shadow-sm" style="border-bottom: 3px solid #d4af37;">
+                        <h3 class="font-serif fw-bold mb-0" id="menit">00</h3>
+                        <small class="text-muted">mins</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="countdown-box p-2 bg-white rounded-3 shadow-sm" style="border-bottom: 3px solid #d4af37;">
+                        <h3 class="font-serif fw-bold mb-0" id="detik">00</h3>
+                        <small class="text-muted">secs</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="event-details" class="section-padding px-3">
+        <div class="container" data-aos="fade-up" style="max-width: 450px;">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <img src="assets/image0.jpeg" 
+                     class="w-100 " style="height: auto;" alt="Acara Pernikahan">
+                <div class="d-flex flex-column flex-sm-row">
+                    <div class="d-flex align-items-center justify-content-center py-2 py-sm-0" style="background-color: #7b2e36; min-width: 60px;">
+                        <h5 class="text-white m-0 d-none d-sm-block" style="writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 5px; font-weight: 300; font-size: 1rem;">
+                            CEREMONY
+                        </h5>
+                        <h5 class="text-white m-0 d-block d-sm-none" style="letter-spacing: 3px; font-weight: 300; font-size: 0.9rem;">
+                            CEREMONY
+                        </h5>
+                    </div>
+
+                    <div class="p-4 flex-grow-1 bg-white text-start">
+                        <div class="d-flex align-items-center mb-3">
+                            <h1 class="font-serif fw-bold mb-0 me-3" style="font-size: 3.5rem; color: #1a1a1a; line-height: 1;">04</h1>
+                            <div class="border-start border-2 ps-3" style="border-color: #e9ecef !important;">
+                                <p class="mb-0 small text-dark">Friday</p>
+                                <p class="mb-0 small text-dark">December</p>
+                                <p class="mb-0 small text-muted">2026</p>
+                            </div>
+                        </div>
+                        <hr class="mb-3" style="opacity: 0.1;">
+                        <p class="mb-3 text-dark small">09.00 AM WITA - Finish</p>
+                        <p class="text-muted mb-1" style="font-size: 0.85rem;">Located at</p>
+                        <p class="text-dark mb-4 small" style="line-height: 1.6;">Jl. Wisnu, Pekutatan, Kec. Pekutatan, Kabupaten Jembrana, Bali</p>
+                        <a href="https://maps.app.goo.gl/EtvqwSdsNW7puqcZ8" target="_blank" class="btn btn-outline-dark rounded-pill py-2 w-100" style="font-size: 0.85rem;">Event Location Map.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 bg-dark text-white">
+        <small>© 2026 Digital Invitation by Gusmang & Samhita</small>
+    </footer>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-btn" onclick="toggleMusic()" class="btn shadow-lg rounded-circle d-flex align-items-center justify-content-center" 
+            style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background-color: #7b2e36; color: white; width: 50px; height: 50px; display: none;">
+        <svg id="icon-playing" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-volume-up-fill" viewBox="0 0 16 16">
+            <path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/>
+            <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z"/>
+            <path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/>
+        </svg>
+        <svg id="icon-muted" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-volume-mute-fill" viewBox="0 0 16 16">
+            <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/>
+        </svg>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+// LOGIKA UNTUK COUNTDOWN TIMER
+        // Ubah tanggal di sini sesuai hari-H (Bulan Tanggal, Tahun Jam:Menit:Detik)
+        var countDownDate = new Date("Dec 04, 2026 09:00:00").getTime();
+
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var distance = countDownDate - now;
+
+            // Kalkulasi waktu untuk hari, jam, menit, dan detik
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Tampilkan hasil di HTML
+            document.getElementById("hari").innerHTML = days;
+            document.getElementById("jam").innerHTML = hours;
+            document.getElementById("menit").innerHTML = minutes;
+            document.getElementById("detik").innerHTML = seconds;
+
+            // Jika hitungan mundur selesai, tulis pesan ini
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown-wrapper").innerHTML = "<div class='col-12'><h4 class='text-muted font-serif'>Acara Sedang Berlangsung</h4></div>";
+            }
+        }, 1000); // Update setiap 1 detik
+        
+        function bukaUndangan() {
+            var audio = document.getElementById('bg-music');
+            if(audio) {
+                audio.play().catch(e => console.log("Auto-play diblokir"));
+                document.getElementById('music-btn').style.display = 'flex';
+            }
+            document.getElementById('body-page').classList.remove('lock-scroll');
+            document.getElementById('hero').classList.add('hilang');
+            setTimeout(() => {
+                document.getElementById('hero').style.display = 'none';
+                window.scrollTo(0, 0); 
+            }, 1000); 
+        }
+
+        function toggleMusic() {
+            var audio = document.getElementById('bg-music');
+            var iconPlaying = document.getElementById('icon-playing');
+            var iconMuted = document.getElementById('icon-muted');
+
+            if (audio.paused) {
+                audio.play();
+                iconPlaying.style.display = 'block'; iconMuted.style.display = 'none';
+            } else {
+                audio.pause();
+                iconPlaying.style.display = 'none'; iconMuted.style.display = 'block';
+            }
+        }
+
+        function salinRekening() {
+            var noRekening = document.getElementById("no-rekening").innerText.trim();
+            var tempInput = document.createElement("input");
+            tempInput.value = noRekening;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            alert("Nomor rekening " + noRekening + " berhasil disalin!");
+        }
+
+        function openModal(src) { document.getElementById('modalImage').src = src; }
+        // FITUR AMBIL NAMA TAMU DARI URL
+    document.addEventListener("DOMContentLoaded", function() {
+        // Cek apakah ada parameter "?to=" di link URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const namaTamu = urlParams.get('to');
+
+        // Jika ada nama, ganti teks di HTML. Jika tidak, biarkan default "Tamu Undangan"
+        if (namaTamu) {
+            document.getElementById('nama-tamu').innerText = namaTamu;
+        }
+    });
+    </script>
+</body>
+</html>
